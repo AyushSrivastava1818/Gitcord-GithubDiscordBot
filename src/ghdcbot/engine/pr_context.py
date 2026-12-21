@@ -158,8 +158,6 @@ def determine_mentor_signal(
     # Check CI status
     if ci_status == "failing":
         return "Blocked by CI"
-    if ci_status == "incomplete":
-        return "Waiting on reviewer"
     
     # Check review state
     states = current_review_states(reviews)
@@ -170,6 +168,8 @@ def determine_mentor_signal(
         return "Waiting on contributor"
     
     if approved_count > 0 and mergeable is True:
+        if ci_status == "incomplete":
+            return "Waiting on reviewer"
         return "Ready to merge"
     
     if approved_count > 0 and mergeable is not True:
